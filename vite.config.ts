@@ -7,9 +7,9 @@ export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
     plugins: [react(), tailwindcss()],
-    define: {
-      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-    },
+    // Security: Do not expose GEMINI_API_KEY to the client-side.
+    // It is intended for server-side/build-time GitHub Actions.
+    // The define block has been removed.
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
