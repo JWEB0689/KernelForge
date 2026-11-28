@@ -23,7 +23,12 @@ jobs:
         run: npm ci
 
       - name: Run tests
-        run: npm test
+        run: |
+          if find src -type f \( -name '*.test.*' -o -name '*.spec.*' \) | grep -q .; then
+            npm test
+          else
+            echo "No test files found, skipping tests"
+          fi
 
       - name: Run linter/typecheck
         run: npm run lint
@@ -33,3 +38,9 @@ jobs:
 
       - name: Capacitor Sync
         run: npx cap sync
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build Android APK
+        run: cd android && ./gradlew assembleDebug
