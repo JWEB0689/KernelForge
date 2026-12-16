@@ -11,6 +11,7 @@ on:
       - "CI"
       - "PR-Agent + Sign-off"
       - "Dependabot Updates"
+      - "Copilot cloud agent"
     types: [completed]
 
 permissions:
