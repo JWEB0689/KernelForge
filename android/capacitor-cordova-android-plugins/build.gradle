@@ -28,8 +28,11 @@ android {
         abortOnError = false
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_21
-        targetCompatibility JavaVersion.VERSION_21
+        // Use Java 17 for better compatibility with Android build tools
+        // and widely supported configurations. Java 21 is often too new
+        // for standard AGP versions.
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 }
 

@@ -21,6 +21,7 @@ public class ExampleInstrumentedTest {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
-        assertEquals("com.getcapacitor.app", appContext.getPackageName());
+        // The package name should match what's defined in android/app/build.gradle
+        assertEquals("com.kernelforge.app", appContext.getPackageName());
     }
 }

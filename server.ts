@@ -8,11 +8,7 @@ import { spawn } from "child_process";
 async function startServer() {
   const app = express();
   const httpServer = createServer(app);
-  const io = new Server(httpServer, {
-    cors: {
-      origin: "*",
-    },
-  });
+  const io = new Server(httpServer); // CORS defaults to same-origin, more secure.
 
   const PORT = 3000;
 
@@ -33,7 +29,8 @@ async function startServer() {
       const addLog = (data: string) => {
         const lines = data.split("\n").filter(l => l.trim());
         lines.forEach(line => {
-          const timestamp = new Date().toLocaleTimeString();
+          // Use a consistent HH:MM:SS timestamp format
+          const timestamp = new Date().toTimeString().split(' ')[0];
           const formattedLine = `[${timestamp}] ${line}`;
           buildLogs.push(formattedLine);
           io.emit("log", formattedLine);
